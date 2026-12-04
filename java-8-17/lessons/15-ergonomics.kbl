@@ -1,0 +1,34 @@
+NOTE:
+  Kobol 8 lesson 15 — ergonomics. LET inference, struct literals, and interpolation.
+END-NOTE
+
+PROGRAM Ergonomics
+  VERSION "1.0"
+
+RECORD Invoice:
+  invoice-id    : INTEGER
+  customer-name : TEXT(50)
+  amount        : MONEY(12.2)
+  paid          : BOOLEAN
+
+DATA:
+  inv : Invoice
+
+PROCEDURE Main:
+  -- Multi-line struct literal: one field per line, no commas needed.
+  LET inv = Invoice {
+    invoice-id    : 1001
+    customer-name : "Acme Corp"
+    amount        : 5000.00
+    paid          : FALSE
+  }
+
+  -- LET with type inference
+  LET title  = "Invoice"
+  LET copies = 3
+
+  -- Interpolation; ${...} for a leading currency symbol
+  DISPLAY "{title} {inv.invoice-id} for {inv.customer-name}: ${inv.amount}"
+  DISPLAY "paid = {inv.paid}, copies = {copies}"
+  STOP RUN
+END-PROCEDURE

@@ -1,0 +1,43 @@
+NOTE:
+  Tutorial 06 — Procedures  (SPEC §7, §8.5, §17.6)
+  USING parameters, RETURNING, RETURN, PERFORM, DO synonym.
+
+  Capturing a return value (SPEC §8.5): PERFORM is a statement and binds no result.
+  To capture what a procedure RETURNs, call it as an expression with parentheses —
+  ComputeTax(base) — like a function. (GIVING on PERFORM is reserved for ASYNC, §18.4.)
+END-NOTE
+
+PROGRAM Procedures
+  VERSION "1.0"
+
+DATA:
+  base       : MONEY(12.2) = 1000.00
+  result-tax : MONEY(12.2) = 0
+
+PROCEDURE Main:
+  -- Capture a RETURNING procedure's result via expression-call syntax:
+  COMPUTE result-tax = ComputeTax(base)
+  DISPLAY "tax via ComputeTax(base) : " result-tax
+
+  -- Side-effecting procedure with a USING arg, no return:
+  PERFORM AddToBase USING 250.00
+  DISPLAY "base after AddToBase     : " base
+
+  -- DO is a synonym for PERFORM (§17.6):
+  DO Announce
+  STOP RUN
+END-PROCEDURE
+
+PROCEDURE ComputeTax USING amount : MONEY(12.2) RETURNING MONEY(12.2):
+  LET rate : DECIMAL = 8.5
+  LET tax  : MONEY(12.2) = amount * rate / 100
+  RETURN tax
+END-PROCEDURE
+
+PROCEDURE AddToBase USING extra : MONEY(12.2):
+  ADD extra TO base
+END-PROCEDURE
+
+PROCEDURE Announce:
+  DISPLAY "called via DO (synonym for PERFORM)"
+END-PROCEDURE

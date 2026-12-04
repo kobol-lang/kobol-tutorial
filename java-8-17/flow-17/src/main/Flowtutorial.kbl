@@ -1,0 +1,36 @@
+PROGRAM Flowtutorial
+
+IMPORT dev.kobol.flow.sm.LocalFlowRuntime
+
+DEFINE FLOW "Order":
+  INITIAL STATE "New"
+  STATE "Paid"
+  FINAL STATE "Done"
+  ON "Pay" FROM "New" TO "Paid"
+  ON "Ship" FROM "Paid" TO "Done"
+END-FLOW
+
+DEFINE DURABLE WORKFLOW "Order Fulfillment" VERSION "1":
+  INITIAL STEP "Await Packed"
+  STEP "Await Packed":
+    WAIT FOR EVENT "Packed"
+END-WORKFLOW
+
+DATA:
+  runtime : LocalFlowRuntime = NEW LocalFlowRuntime
+  accepted : BOOLEAN = FALSE
+  state : TEXT = ""
+
+PROCEDURE Main:
+  START FLOW "Order" USING runtime GIVING runtime
+
+  SEND EVENT "Pay" TO runtime GIVING accepted
+  DISPLAY accepted
+
+  SEND EVENT "Ship" TO runtime GIVING accepted
+  DISPLAY accepted
+
+  CALL runtime.currentState GIVING state
+  DISPLAY state
+  STOP RUN
+END-PROCEDURE

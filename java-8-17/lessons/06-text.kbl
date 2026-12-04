@@ -1,0 +1,41 @@
+NOTE:
+  Kobol 8 lesson 06 — text.
+  Prose string functions, SPLIT, indexing, interpolation.
+END-NOTE
+
+PROGRAM TextTools
+  VERSION "1.0"
+
+DATA:
+  first  : TEXT = "Grace"
+  last   : TEXT = "Hopper"
+  joined : TEXT
+  upper  : TEXT
+  trimme : TEXT
+  length : INTEGER
+  prefix : TEXT
+  found  : INTEGER
+  code   : TEXT = "K8-DEV-0042"
+  parts  : LIST OF TEXT
+
+PROCEDURE Main:
+  COMPUTE joined = COMBINE first " " last
+  COMPUTE upper  = UPPERCASE joined
+  COMPUTE trimme = TRIM "  padded  "
+  COMPUTE length = LENGTH joined
+  COMPUTE prefix = SUBSTRING joined FROM 1 FOR 5
+  COMPUTE found  = FIND "Hopper" IN joined
+
+  DISPLAY "joined  : " joined
+  DISPLAY "upper   : " upper
+  DISPLAY "trim    : '" trimme "'"
+  DISPLAY "length  : " length
+  DISPLAY "prefix  : " prefix
+  DISPLAY "found   : " found
+
+  LET parts = SPLIT code BY "-"
+  DISPLAY "part 1  : " parts[1]
+  DISPLAY "part 3  : " parts[3]
+  DISPLAY "hello {first} {last} — {length} characters."
+  STOP RUN
+END-PROCEDURE

@@ -1,0 +1,28 @@
+NOTE:
+  Tutorial 22 — DISPLAY PROGRESS  (SPEC §27.2 / gap G1)
+  DISPLAY PROGRESS processed OF total MESSAGE "..." renders a live bar to STDERR:
+      Processing invoices  [=====>    ] 52/100 (52%)
+  The bar updates in place (\r) and is AUTOMATICALLY SUPPRESSED when stderr is not a
+  TTY (CI pipelines, this run-all harness) — so logs are not polluted with carriage
+  returns. The program runs to completion regardless; the bar is invisible here by design.
+
+  Gap G1: the spec documented DISPLAY PROGRESS but `--check` rejected it. Now lowered to
+  the DISPLAY_PROGRESS builtin (KobolDisplay.progress / pure renderProgress), both backends.
+END-NOTE
+
+PROGRAM Progress
+  VERSION "1.0"
+
+DATA:
+  total     : INTEGER = 100
+  processed : INTEGER
+
+PROCEDURE Main:
+  MOVE 0 TO processed
+  WHILE processed < total:
+    ADD 25 TO processed
+    DISPLAY PROGRESS processed OF total MESSAGE "Processing invoices"
+  END-WHILE
+  DISPLAY "done — processed " processed " of " total
+  STOP RUN
+END-PROCEDURE

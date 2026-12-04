@@ -1,0 +1,34 @@
+NOTE:
+  Kobol 8 lesson 05 — procedures.
+  Capture RETURNING results with expression-call syntax. PERFORM runs side effects.
+END-NOTE
+
+PROGRAM Procedures
+  VERSION "1.0"
+
+DATA:
+  net : MONEY(12,2) = 0
+
+PROCEDURE Main:
+  COMPUTE net = WithDiscount(200.00)
+  DISPLAY "net after discount : " net
+
+  PERFORM Announce USING "batch-8"
+  DO LogLine
+  STOP RUN
+END-PROCEDURE
+
+PROCEDURE WithDiscount USING amount : MONEY(12,2) RETURNING MONEY(12,2):
+  LET rate   : DECIMAL     = 10
+  LET cut    : MONEY(12,2) = amount * rate / 100
+  LET result : MONEY(12,2) = amount - cut
+  RETURN result
+END-PROCEDURE
+
+PROCEDURE Announce USING tag : TEXT:
+  DISPLAY "started " tag
+END-PROCEDURE
+
+PROCEDURE LogLine:
+  DISPLAY "procedure calls complete"
+END-PROCEDURE

@@ -1,0 +1,23 @@
+NOTE:
+  Kobol 8 lesson 11 — validation.
+  MUST constraints raise a KobolValidationError with field, value, and message.
+END-NOTE
+
+PROGRAM Validation
+  VERSION "1.0"
+
+DATA:
+  amount : MONEY(12,2) = 250.00
+  code   : TEXT(20)    = "K8-0042"
+
+PROCEDURE Main:
+  VALIDATE amount:
+    MUST BE > 0       FAIL-MSG "Amount must be positive"
+    MUST BE <= 5000   FAIL-MSG "Amount exceeds limit"
+  VALIDATE code:
+    MUST NOT BE EMPTY
+    MUST LENGTH >= 4
+
+  DISPLAY "valid: " code " / " amount
+  STOP RUN
+END-PROCEDURE

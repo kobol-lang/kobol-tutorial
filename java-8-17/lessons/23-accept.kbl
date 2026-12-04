@@ -1,0 +1,19 @@
+NOTE:
+  Kobol 8 lesson 23 — ACCEPT input. Terminal input or command-line arguments with defaults.
+END-NOTE
+
+PROGRAM AcceptInput
+  VERSION "1.0"
+
+DATA:
+  batch-size : INTEGER
+  who        : TEXT
+
+PROCEDURE Main:
+  ACCEPT batch-size FROM ARGUMENT "--batch-size" DEFAULT 500
+  DISPLAY "batch-size = " batch-size
+
+  ACCEPT who FROM TERMINAL PROMPT "Your name: "
+  DISPLAY "hello [" who "]"
+  STOP RUN
+END-PROCEDURE

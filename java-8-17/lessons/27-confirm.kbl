@@ -1,0 +1,18 @@
+NOTE:
+  Kobol 8 lesson 27 — CONFIRM. Yes/no prompt; EOF returns false.
+END-NOTE
+
+PROGRAM Confirm
+  VERSION "1.0"
+
+DATA:
+  record-count : INTEGER = 42
+
+PROCEDURE Main:
+  IF NOT CONFIRM "Archive {record-count} records permanently?":
+    DISPLAY "Aborted - nothing was archived."
+  ELSE:
+    DISPLAY "Archiving " record-count " records..."
+  END-IF
+  STOP RUN
+END-PROCEDURE

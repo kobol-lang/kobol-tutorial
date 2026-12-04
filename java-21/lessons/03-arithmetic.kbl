@@ -1,0 +1,59 @@
+NOTE:
+  Tutorial 03 — Arithmetic & Assignment  (SPEC §8.1-8.3, §1.7)
+  MOVE, COMPUTE, ADD, SUBTRACT, MULTIPLY/DIVIDE ... GIVING, ** exponentiation.
+  All money math is exact BigDecimal (no floating-point error).
+END-NOTE
+
+PROGRAM Arithmetic
+  VERSION "1.0"
+
+DEFINE TAX-RATE : DECIMAL = 8.5
+
+DATA:
+  amount       : MONEY(12.2) = 1000.00
+  tax          : MONEY(12.2) = 0
+  invoice-total: MONEY(12.2) = 0
+  record-count : INTEGER     = 0
+  discount     : MONEY(12.2) = 100.00
+  credit       : MONEY(12.2) = 0
+  quantity     : INTEGER     = 5
+  unit-price   : MONEY(12.2) = 20.00
+  line-total   : MONEY(12.2) = 0
+  total-sales  : MONEY(12.2) = 1000.00
+  sales-count  : INTEGER     = 4
+  average-sale : MONEY(12.2) = 0
+  power-of-two : INTEGER     = 0
+
+PROCEDURE Main:
+  -- MOVE (incl. a negative MONEY literal, §16/§17.16)
+  MOVE 0      TO invoice-total
+  MOVE -25.00 TO credit
+  DISPLAY "credit (neg)       : " credit
+
+  -- COMPUTE (precedence: ** then * / then + -)
+  COMPUTE tax = amount * TAX-RATE / 100
+  DISPLAY "tax (COMPUTE)      : " tax
+
+  -- ADD
+  ADD tax TO invoice-total
+  ADD 1   TO record-count
+  DISPLAY "invoice-total      : " invoice-total
+  DISPLAY "record-count       : " record-count
+
+  -- SUBTRACT
+  SUBTRACT discount FROM amount
+  DISPLAY "amount after SUB   : " amount
+
+  -- MULTIPLY ... GIVING (mixes INTEGER quantity with MONEY price; coerces to BigDecimal)
+  MULTIPLY quantity BY unit-price GIVING line-total
+  DISPLAY "line-total         : " line-total
+
+  -- DIVIDE ... BY ... GIVING (English direction, §8.3)
+  DIVIDE total-sales BY sales-count GIVING average-sale
+  DISPLAY "average-sale       : " average-sale
+
+  -- Exponentiation on integers (§1.7)
+  COMPUTE power-of-two = 2 ** 10
+  DISPLAY "2 ** 10            : " power-of-two
+  STOP RUN
+END-PROCEDURE

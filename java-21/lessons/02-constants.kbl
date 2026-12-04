@@ -1,0 +1,33 @@
+NOTE:
+  Tutorial 02 — Constants & Type Aliases  (SPEC §5)
+  DEFINE value constants (§5.1) and DEFINE TYPE aliases (§5.2).
+END-NOTE
+
+PROGRAM Constants
+  VERSION "1.0"
+
+-- §5.1 Value constants (immutable, program-global)
+DEFINE TAX-RATE    : DECIMAL = 8.5
+DEFINE MAX-RECORDS : INTEGER = 99999
+DEFINE APP-NAME    : TEXT    = "Billing System v1.0"
+DEFINE PI          : DECIMAL = 3.14159265358979
+
+-- §5.2 Type aliases — a domain name for a type, resolved at compile time.
+DEFINE TYPE ExchangeRate IS DECIMAL(18,8)
+DEFINE TYPE CustomerCode IS TEXT(10)
+
+DATA:
+  eur-rate : ExchangeRate = 1.08123456
+  gbp-rate : ExchangeRate = 1.27000000   -- same enforced 18,8 precision
+  cust-id  : CustomerCode = "CUST00042"
+
+PROCEDURE Main:
+  DISPLAY "APP-NAME    : " APP-NAME
+  DISPLAY "TAX-RATE    : " TAX-RATE
+  DISPLAY "MAX-RECORDS : " MAX-RECORDS
+  DISPLAY "PI          : " PI
+  DISPLAY "eur-rate    : " eur-rate
+  DISPLAY "gbp-rate    : " gbp-rate
+  DISPLAY "cust-id     : " cust-id
+  STOP RUN
+END-PROCEDURE

@@ -1,0 +1,28 @@
+NOTE:
+  Tutorial 15 — Input Validation  (SPEC §19.1)
+  VALIDATE ... MUST constraints. A failed MUST raises KobolValidationError with the
+  field name, offending value, and constraint description.
+
+  The regex below uses a {n,m} quantifier written with the literal-brace escapes \{ \}
+  (SPEC §17.1) — a bare { would start string interpolation.
+END-NOTE
+
+PROGRAM ValidationDemo
+  VERSION "1.0"
+
+DATA:
+  amount     : MONEY(12,2) = 250.00
+  account-id : TEXT(20)    = "ACCT12345"
+
+PROCEDURE Main:
+  VALIDATE amount:
+    MUST BE > 0              FAIL-MSG "Amount must be positive"
+    MUST BE <= 1000000       FAIL-MSG "Exceeds single-transaction limit"
+  VALIDATE account-id:
+    MUST NOT BE EMPTY
+    MUST MATCH "[A-Z0-9]\{8,20\}"  FAIL-MSG "Invalid account ID format"
+    MUST LENGTH >= 8
+
+  DISPLAY "validation passed for account " account-id " amount " amount
+  STOP RUN
+END-PROCEDURE

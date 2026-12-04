@@ -1,0 +1,17 @@
+NOTE:
+  Kobol 8 lesson 26 — encrypted field metadata. SENSITIVE ENCRYPTED USING ... KEY declaration.
+END-NOTE
+
+PROGRAM EncryptedField
+  VERSION "1.0"
+
+DATA:
+  pan-key : TEXT SENSITIVE
+  pan     : TEXT(19) SENSITIVE ENCRYPTED USING AES-256-GCM KEY pan-key
+
+PROCEDURE Main:
+  MOVE "secret-key-material" TO pan-key
+  MOVE "4111111111111111"    TO pan
+  DISPLAY "pan = " pan
+  STOP RUN
+END-PROCEDURE

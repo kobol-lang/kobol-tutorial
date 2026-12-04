@@ -1,0 +1,39 @@
+NOTE:
+  Kobol 8 lesson 09 — concurrency.
+  CONCURRENT blocks wait with WAIT ALL. Java 8 uses one platform thread per task;
+  the Kobol syntax is unchanged.
+END-NOTE
+
+PROGRAM Concurrency
+  VERSION "1.0"
+
+DATA:
+  ids : LIST OF INTEGER
+
+PROCEDURE Main:
+  CONCURRENT:
+    DO JobA
+    DO JobB
+    DO JobC
+  WAIT ALL
+  DISPLAY "all jobs done"
+
+  ADD 1 TO ids
+  ADD 2 TO ids
+  FOR EACH id IN ids PARALLEL:
+    DISPLAY "parallel id " id
+  END-FOR
+  STOP RUN
+END-PROCEDURE
+
+PROCEDURE JobA:
+  DISPLAY "job A"
+END-PROCEDURE
+
+PROCEDURE JobB:
+  DISPLAY "job B"
+END-PROCEDURE
+
+PROCEDURE JobC:
+  DISPLAY "job C"
+END-PROCEDURE

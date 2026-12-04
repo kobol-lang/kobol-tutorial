@@ -1,0 +1,16 @@
+[project]
+name = "Flowtutorial"
+version = "0.1.0"
+description = "Native flow tutorial"
+main = "Flowtutorial"
+
+[build]
+source-dir = "src/main"
+test-dir = "src/test"
+output-dir = "build"
+java-target = "8"
+fat-jar = true
+
+[dependencies]
+"dev.kobol.flow:kobol-flow-core" = "0.1.0-SNAPSHOT"
+"dev.kobol.flow:kobol-flow-sm" = "0.1.0-SNAPSHOT"

@@ -1,0 +1,19 @@
+NOTE:
+  Kobol 8 lesson 18 — CONFIG from environment variables, with defaults and constraints.
+END-NOTE
+
+-- CONFIG is reserved, so this lesson names the program ConfigDemo.
+PROGRAM ConfigDemo
+  VERSION "1.0"
+
+CONFIG:
+  batch-size    : INTEGER FROM ENV "BATCH_SIZE"  DEFAULT 500    MUST BE > 0
+  tax-rate      : DECIMAL FROM ENV "TAX_RATE"    DEFAULT 8.5    MUST BE >= 0
+  debug-logging : BOOLEAN FROM ENV "DEBUG_LOG"   DEFAULT FALSE
+
+PROCEDURE Main:
+  DISPLAY "batch-size    = " batch-size
+  DISPLAY "tax-rate      = " tax-rate
+  DISPLAY "debug-logging = " debug-logging
+  STOP RUN
+END-PROCEDURE

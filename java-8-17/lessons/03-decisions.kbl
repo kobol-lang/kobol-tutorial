@@ -1,0 +1,39 @@
+NOTE:
+  Kobol 8 lesson 03 — decisions and loops.
+  IF, WHILE, FOR EACH, REPEAT.
+END-NOTE
+
+PROGRAM Decisions
+  VERSION "1.0"
+
+DATA:
+  score   : INTEGER       = 72
+  counter : INTEGER       = 0
+  marks   : LIST OF INTEGER
+
+PROCEDURE Main:
+  IF score >= 90:
+    DISPLAY "grade A"
+  ELSE IF score >= 70:
+    DISPLAY "grade B"
+  ELSE:
+    DISPLAY "keep studying"
+  END-IF
+
+  WHILE counter < 3:
+    DISPLAY "tick " counter
+    ADD 1 TO counter
+  END-WHILE
+
+  ADD 10 TO marks
+  ADD 20 TO marks
+  ADD 30 TO marks
+  FOR EACH mark IN marks:
+    DISPLAY "mark " mark
+  END-FOR
+
+  REPEAT 2 TIMES:
+    DISPLAY "repeat"
+  END-REPEAT
+  STOP RUN
+END-PROCEDURE

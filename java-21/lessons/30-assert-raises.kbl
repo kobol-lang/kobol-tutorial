@@ -1,0 +1,44 @@
+NOTE:
+  Tutorial 30 — ASSERT RAISES ExceptionType: stmt  (SPEC §24.5 / gap G9)
+
+  ASSERT RAISES verifies that running a statement throws an exception of a named
+  type. It passes iff `stmt` raises that exception; if `stmt` raises nothing the
+  assertion fails with "Expected <Type> to be raised". A different-typed exception
+  is not swallowed — it propagates as a real error in the asserted code.
+
+      ASSERT RAISES ApplicationError: PERFORM ChargeCard USING -5
+
+  The canonical home for this is a TEST block (§24), but ASSERT RAISES is an ordinary
+  statement and works anywhere — here it runs inside Main so the example proves itself
+  end-to-end (the run-all harness executes Main, not TEST blocks).
+
+  Gap G9: §24.5 documented the form but `--check` rejected it ("Unexpected token
+  'APPLICATIONERROR' at top level"). Now a contextual RAISES branch in the ASSERT
+  parser + an AssertRaisesStatement lowered to a try/catch in both backends, sharing
+  the same exception-type→class resolver as TRY/ON.
+END-NOTE
+
+PROGRAM AssertRaises
+  VERSION "1.0"
+
+PROCEDURE ChargeCard USING amount : DECIMAL(10, 2):
+  IF amount <= 0:
+    RAISE ApplicationError "amount must be positive"
+  END-IF
+  DISPLAY "charged " amount
+END-PROCEDURE
+
+PROCEDURE Main:
+  -- Passing assertion: a non-positive amount RAISES, so the named exception is observed.
+  -- The INTEGER literal -5 widens to the DECIMAL parameter (gap G10, now fixed).
+  ASSERT RAISES ApplicationError: PERFORM ChargeCard USING -5
+  DISPLAY "verified: a non-positive charge raises ApplicationError"
+
+  -- Sanity check the happy path still runs (no assertion around it).
+  PERFORM ChargeCard USING 42
+  STOP RUN
+END-PROCEDURE
+
+TEST "ChargeCard rejects non-positive amounts":
+  ASSERT RAISES ApplicationError: PERFORM ChargeCard USING 0
+END-TEST

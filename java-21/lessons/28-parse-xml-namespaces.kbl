@@ -1,0 +1,31 @@
+NOTE:
+  Tutorial 28 — PARSE XML ... NAMESPACES  (SPEC §30.3 / gap G7)
+  PARSE XML deserialises XML text into a typed record. The optional NAMESPACES clause
+  declares prefix : namespace-URI mappings:
+
+      PARSE XML msg INTO doc AS Doc NAMESPACES "p" : "urn:good"
+
+  The document ROOT namespace is validated against the declared URIs at parse time; a
+  mismatch raises a descriptive error ("XML namespace mismatch ...") rather than silently
+  producing empty fields. Field mapping is still by local tag name. The raw single-quoted
+  string '...' holds the XML literal verbatim (no { interpolation).
+
+  Gap G7: the NAMESPACES clause was documented but `--check` rejected it. Now parsed into
+  ParseXmlStatement.namespaces and lowered to KobolXml.parseIntoNamespaces, both backends.
+END-NOTE
+
+PROGRAM ParseXmlNamespaces
+  VERSION "1.0"
+
+RECORD Doc:
+  id : INTEGER
+
+DATA:
+  xml : TEXT = '<Doc xmlns="urn:good"><id>5</id></Doc>'
+  d   : Doc
+
+PROCEDURE Main:
+  PARSE XML xml INTO d AS Doc NAMESPACES "p" : "urn:good"
+  DISPLAY "parsed id = " d.id
+  STOP RUN
+END-PROCEDURE

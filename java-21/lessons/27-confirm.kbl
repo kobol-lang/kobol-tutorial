@@ -1,0 +1,32 @@
+NOTE:
+  Tutorial 27 — CONFIRM "..."  (SPEC §27.1 / gap G6)
+  CONFIRM "msg" is a BOOLEAN prose builtin: it prints `msg [y/N] ` and reads a yes/no
+  answer from stdin. It returns true only for y / yes (case-insensitive). EOF or no input
+  returns FALSE — a safe default so a non-interactive run never silently confirms a
+  destructive action. Use it directly in a condition:
+
+      IF NOT CONFIRM "Archive {record-count} records permanently?":
+        DISPLAY "Aborted."
+      END-IF
+
+  Under the non-interactive run-all harness there is no stdin, so CONFIRM returns false,
+  the NOT-branch runs, and the program exits 0.
+
+  Gap G6: CONFIRM was documented but `--check` rejected it. Now a prose BuiltinCall
+  (boolean-typed) lowered to KobolEnv.confirm, both backends.
+END-NOTE
+
+PROGRAM Confirm
+  VERSION "1.0"
+
+DATA:
+  record-count : INTEGER = 42
+
+PROCEDURE Main:
+  IF NOT CONFIRM "Archive {record-count} records permanently?":
+    DISPLAY "Aborted - nothing was archived."
+  ELSE:
+    DISPLAY "Archiving " record-count " records..."
+  END-IF
+  STOP RUN
+END-PROCEDURE

@@ -1,0 +1,40 @@
+NOTE:
+  Tutorial 20 — UUID Type  (SPEC §17.15)
+  128-bit RFC 4122 identifiers, compiled to java.util.UUID.
+
+  UUID generators/parsers are builtin FUNCTIONS — use call syntax with parentheses
+  (UUID-GENERATE(), UUID-NIL(), UUID-FROM-TEXT(s)). A bare UUID-GENERATE is an error.
+  UUIDs compare with = and <> (never < / >).
+  UUID->text is UUID-TO-TEXT(uuid). Spec §17.15 formerly documented it as TEXT(uuid-expr),
+  which cannot parse (TEXT is a type keyword); the spec now names UUID-TO-TEXT (#v6, fixed
+  2026-06-07). See challenge-analysis-v2.md #v6.
+END-NOTE
+
+PROGRAM UuidDemo
+  VERSION "1.0"
+
+DATA:
+  transaction-id : UUID
+  correlation-id : UUID
+  as-text        : TEXT
+
+PROCEDURE Main:
+  -- Generate a new random (v4) UUID:
+  LET transaction-id = UUID-GENERATE()
+
+  IF transaction-id <> UUID-NIL():
+    DISPLAY "generated a non-nil transaction id"
+  END-IF
+
+  -- Convert a UUID to its hyphenated string form:
+  COMPUTE as-text = UUID-TO-TEXT(transaction-id)
+  DISPLAY "transaction-id text  : " as-text
+  DISPLAY "nil UUID as text     : " UUID-TO-TEXT(UUID-NIL())
+
+  -- Parse a UUID from an externally supplied string:
+  LET correlation-id = UUID-FROM-TEXT("00000000-0000-0000-0000-000000000000")
+  IF correlation-id = UUID-NIL():
+    DISPLAY "correlation id is the nil UUID"
+  END-IF
+  STOP RUN
+END-PROCEDURE

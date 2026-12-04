@@ -1,0 +1,28 @@
+NOTE:
+  Kobol 8 lesson 30 — ASSERT RAISES. Verify that a statement raises a named exception.
+END-NOTE
+
+PROGRAM AssertRaises
+  VERSION "1.0"
+
+PROCEDURE ChargeCard USING amount : DECIMAL(10, 2):
+  IF amount <= 0:
+    RAISE ApplicationError "amount must be positive"
+  END-IF
+  DISPLAY "charged " amount
+END-PROCEDURE
+
+PROCEDURE Main:
+  -- Passing assertion: a non-positive amount RAISES, so the named exception is observed.
+  -- The INTEGER literal -5 widens to the DECIMAL parameter.
+  ASSERT RAISES ApplicationError: PERFORM ChargeCard USING -5
+  DISPLAY "verified: a non-positive charge raises ApplicationError"
+
+  -- Sanity check the happy path still runs (no assertion around it).
+  PERFORM ChargeCard USING 42
+  STOP RUN
+END-PROCEDURE
+
+TEST "ChargeCard rejects non-positive amounts":
+  ASSERT RAISES ApplicationError: PERFORM ChargeCard USING 0
+END-TEST

@@ -1,0 +1,26 @@
+NOTE:
+  Kobol 8 lesson 29 — MUST MATCH regex. Literal braces via escape or raw string.
+END-NOTE
+
+PROGRAM MustMatchRegex
+  VERSION "1.0"
+
+DATA:
+  code : TEXT = "ABCD123456"
+
+PROCEDURE Check USING c : TEXT:
+  VALIDATE c:
+    MUST MATCH "[A-Z0-9]\{8,20\}"
+END-PROCEDURE
+
+PROCEDURE CheckRaw USING c : TEXT:
+  VALIDATE c:
+    MUST MATCH '[A-Z0-9]{8,20}'
+END-PROCEDURE
+
+PROCEDURE Main:
+  DO Check USING code
+  DO CheckRaw USING code
+  DISPLAY "both patterns validated: " code
+  STOP RUN
+END-PROCEDURE

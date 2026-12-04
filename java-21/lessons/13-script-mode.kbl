@@ -1,0 +1,8 @@
+-- Tutorial 13 — Script Mode (no PROGRAM header)  (SPEC §17.5)
+-- Top-level statements are the implicit main procedure.
+LET name = "World"
+DISPLAY "Hello, {name}!"
+LET x = 6
+LET y = 7
+COMPUTE x = x * y
+DISPLAY "6 * 7 = {x}"

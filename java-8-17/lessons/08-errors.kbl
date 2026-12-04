@@ -1,0 +1,30 @@
+NOTE:
+  Kobol 8 lesson 08 — errors.
+  TRY / ON / ENSURE. ENSURE runs whether the block succeeds or fails.
+END-NOTE
+
+PROGRAM Errors
+  VERSION "1.0"
+
+DATA:
+  divisor : INTEGER = 0
+
+PROCEDURE Main:
+  TRY:
+    PERFORM RiskyWork
+  ON APPLICATION-ERROR AS e:
+    DISPLAY "caught: " e.message
+  ENSURE:
+    DISPLAY "cleanup always runs"
+  END-TRY
+
+  DISPLAY "program continues"
+  STOP RUN
+END-PROCEDURE
+
+PROCEDURE RiskyWork:
+  IF divisor = 0:
+    RAISE APPLICATION-ERROR "divisor must not be zero"
+  END-IF
+  DISPLAY "unreachable"
+END-PROCEDURE

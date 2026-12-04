@@ -1,0 +1,32 @@
+NOTE:
+  Kobol 8 lesson 20 — UUID type. Generate, nil, parse, compare, and render identifiers.
+END-NOTE
+
+PROGRAM UuidDemo
+  VERSION "1.0"
+
+DATA:
+  transaction-id : UUID
+  correlation-id : UUID
+  as-text        : TEXT
+
+PROCEDURE Main:
+  -- Generate a new random (v4) UUID:
+  LET transaction-id = UUID-GENERATE()
+
+  IF transaction-id <> UUID-NIL():
+    DISPLAY "generated a non-nil transaction id"
+  END-IF
+
+  -- Convert a UUID to its hyphenated string form:
+  COMPUTE as-text = UUID-TO-TEXT(transaction-id)
+  DISPLAY "transaction-id text  : " as-text
+  DISPLAY "nil UUID as text     : " UUID-TO-TEXT(UUID-NIL())
+
+  -- Parse a UUID from an externally supplied string:
+  LET correlation-id = UUID-FROM-TEXT("00000000-0000-0000-0000-000000000000")
+  IF correlation-id = UUID-NIL():
+    DISPLAY "correlation id is the nil UUID"
+  END-IF
+  STOP RUN
+END-PROCEDURE

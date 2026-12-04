@@ -1,0 +1,31 @@
+NOTE:
+  Tutorial 24 — WRITE XML ... ROOT  (SPEC §30.1 / gap G3)
+  WRITE XML record TO "path" serialises a record to an XML file. The element name of the
+  document root defaults to the record type; the optional ROOT "Name" clause overrides it:
+
+      WRITE XML inv TO "out/inv-doc.xml" ROOT "InvoiceDocument"
+
+  produces <InvoiceDocument>...</InvoiceDocument> instead of <Invoice>. Field names become
+  camelCase elements.
+
+  Gap G3: the spec documented the ROOT override but `--check` rejected it. Now parsed into
+  WriteXmlStatement.rootName and lowered to KobolXml.writeWithRoot, both backends.
+END-NOTE
+
+PROGRAM WriteXmlRoot
+  VERSION "1.0"
+
+RECORD Invoice:
+  id     : INTEGER
+  amount : MONEY(12.2)
+
+DATA:
+  inv : Invoice
+
+PROCEDURE Main:
+  MOVE 7       TO inv.id
+  MOVE 1250.00 TO inv.amount
+  WRITE XML inv TO "out/inv-doc.xml" ROOT "InvoiceDocument"
+  DISPLAY "wrote out/inv-doc.xml with root element <InvoiceDocument>"
+  STOP RUN
+END-PROCEDURE

@@ -1,0 +1,40 @@
+NOTE:
+  Tutorial 17 — Concurrency  (SPEC §18)
+  CONCURRENT block on virtual threads, WAIT ALL, and PARALLEL FOR EACH.
+END-NOTE
+
+PROGRAM Concurrency
+  VERSION "1.0"
+
+DATA:
+  items : LIST OF INTEGER
+
+PROCEDURE Main:
+  CONCURRENT:
+    DO TaskA
+    DO TaskB
+    DO TaskC
+  WAIT ALL
+  DISPLAY "all concurrent tasks done"
+
+  ADD 1 TO items
+  ADD 2 TO items
+  ADD 3 TO items
+  FOR EACH n IN items PARALLEL:
+    DISPLAY "parallel item " n
+  END-FOR
+  DISPLAY "parallel for-each done"
+  STOP RUN
+END-PROCEDURE
+
+PROCEDURE TaskA:
+  DISPLAY "task A"
+END-PROCEDURE
+
+PROCEDURE TaskB:
+  DISPLAY "task B"
+END-PROCEDURE
+
+PROCEDURE TaskC:
+  DISPLAY "task C"
+END-PROCEDURE

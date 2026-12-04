@@ -1,0 +1,51 @@
+NOTE:
+  Tutorial 01 — Data Types & Records  (SPEC §4, §6)
+  Every scalar type (incl. SMALLINT), a nested record, and DATA defaults.
+END-NOTE
+
+PROGRAM DataTypes
+  VERSION "1.0"
+
+RECORD Address:
+  street : TEXT(80)
+  city   : TEXT(40)
+  state  : TEXT(2)
+  zip    : TEXT(10)
+
+RECORD Employee:
+  emp-id     : INTEGER
+  name       : TEXT(60)
+  rate       : DECIMAL(10,4)
+  salary     : MONEY(12.2)
+  active     : BOOLEAN
+  hired      : DATE
+  home-addr  : Address
+
+DATA:
+  an-integer  : INTEGER       = 42
+  a-small     : SMALLINT      = 7
+  a-decimal   : DECIMAL(10,4) = 3.1415
+  a-money     : MONEY(12.2)   = 1000.50
+  a-text      : TEXT          = "hello"
+  a-fixed     : TEXT(5)
+  a-bool      : BOOLEAN       = TRUE
+  -- SPEC §6: temporal types have no implicit default; initialize explicitly.
+  -- The spec's bare-name form `DATE = TODAY` works (lowered to the TODAY() builtin).
+  a-date      : DATE          = TODAY
+  defaulted-int : INTEGER
+  defaulted-txt : TEXT
+  defaulted-bool: BOOLEAN
+
+PROCEDURE Main:
+  DISPLAY "integer       : " an-integer
+  DISPLAY "smallint      : " a-small
+  DISPLAY "decimal(10,4) : " a-decimal
+  DISPLAY "money(12.2)   : " a-money
+  DISPLAY "text          : " a-text
+  DISPLAY "boolean       : " a-bool
+  DISPLAY "date (today)  : " a-date
+  DISPLAY "default int   : " defaulted-int
+  DISPLAY "default txt   : '" defaulted-txt "'"
+  DISPLAY "default bool  : " defaulted-bool
+  STOP RUN
+END-PROCEDURE

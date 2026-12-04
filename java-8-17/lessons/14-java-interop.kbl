@@ -1,0 +1,60 @@
+NOTE:
+  Kobol 8 lesson 14 — Java interop. Static, instance, and chained CALL; auto-imported java.lang statics.
+END-NOTE
+
+PROGRAM Interop
+  VERSION "1.0"
+
+-- Only non-java.lang owners need an explicit IMPORT; java.lang.* is auto-imported.
+IMPORT java.time.LocalDate
+
+DATA:
+  today        : DATE
+  due-date     : DATE
+  half-year    : DATE
+  is-leap      : BOOLEAN
+
+  customer     : TEXT(30) = "Acme Corporation"
+  customer-up  : TEXT(30)
+  is-acme      : BOOLEAN
+
+  unit-price   : MONEY(12.2) = 100.00
+  tax          : MONEY(12.2) = 8.50
+  quantity     : MONEY(12.2) = 3.00
+  net          : MONEY(12.2)
+  gross        : MONEY(12.2)
+
+  epoch-millis : INTEGER
+  clamped      : INTEGER
+
+PROCEDURE Main:
+  DISPLAY "=== 1. Static factory: LocalDate.now (INVOKESTATIC) ==="
+  CALL LocalDate.now GIVING today
+  DISPLAY "  today = " today
+
+  DISPLAY "=== 2. Instance methods on a DATE variable (INVOKEVIRTUAL) ==="
+  CALL today.plusDays   WITH 30 GIVING due-date
+  CALL today.plusMonths WITH 6  GIVING half-year
+  CALL today.isLeapYear GIVING is-leap
+  DISPLAY "  +30 days  = " due-date
+  DISPLAY "  +6 months = " half-year
+  DISPLAY "  leap year = " is-leap
+
+  DISPLAY "=== 3. Instance methods on a TEXT variable (String) ==="
+  CALL customer.toUpperCase GIVING customer-up
+  CALL customer.startsWith  WITH "Acme" GIVING is-acme
+  DISPLAY "  upper      = " customer-up
+  DISPLAY "  startsWith = " is-acme
+
+  DISPLAY "=== 4. Instance methods on MONEY (BigDecimal), with chaining ==="
+  CALL unit-price.multiply WITH quantity GIVING net   -- net = price * qty
+  CALL net.add             WITH tax      GIVING gross  -- gross = net + tax
+  DISPLAY "  net   = " net
+  DISPLAY "  gross = " gross
+
+  DISPLAY "=== 5. java.lang statics, bare (auto-imported) ==="
+  CALL System.currentTimeMillis GIVING epoch-millis
+  CALL Math.max WITH epoch-millis, 0 GIVING clamped
+  DISPLAY "  epoch millis (clamped >= 0) = " clamped
+  STOP RUN
+END-PROCEDURE

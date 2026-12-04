@@ -1,0 +1,39 @@
+NOTE:
+  Kobol 8 lesson 19 — VARIANT types and MATCH. Sealed unions with named construction.
+END-NOTE
+
+PROGRAM VariantMatch
+  VERSION "1.0"
+
+VARIANT OrderStatus IS
+  Pending
+  | Shipped WITH tracking : TEXT
+  | Closed  WITH reason   : TEXT
+
+DATA:
+  current-status : OrderStatus
+  tx-type        : TEXT = "CREDIT"
+
+PROCEDURE Main:
+  MOVE Shipped(tracking: "TRK12345") TO current-status
+
+  MATCH current-status:
+    WHEN Pending:
+      DISPLAY "awaiting confirmation"
+    WHEN Shipped WITH tracking:
+      DISPLAY "shipped, tracking {tracking}"
+    WHEN Closed WITH reason:
+      DISPLAY "closed: {reason}"
+  END-MATCH
+
+  -- Literal pattern match on a scalar:
+  MATCH tx-type:
+    WHEN "CREDIT":
+      DISPLAY "applying credit"
+    WHEN "DEBIT":
+      DISPLAY "applying debit"
+    OTHERWISE:
+      DISPLAY "unknown type"
+  END-MATCH
+  STOP RUN
+END-PROCEDURE

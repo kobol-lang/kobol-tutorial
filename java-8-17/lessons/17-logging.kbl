@@ -1,0 +1,25 @@
+NOTE:
+  Kobol 8 lesson 17 — structured LOG. Levels and key-value fields.
+END-NOTE
+
+PROGRAM Logging
+  VERSION "1.0"
+
+DATA:
+  inv-id   : INTEGER = 1001
+  customer : TEXT = "Acme"
+  amount   : MONEY(12.2) = 5000.00
+  elapsed  : INTEGER = 42
+
+PROCEDURE Main:
+  LOG INFO  "Starting run for invoice {inv-id}"
+  LOG DEBUG "amount={amount} elapsed={elapsed}ms"
+  LOG WARN  "amount {amount} exceeds soft limit"
+
+  LOG INFO "invoice.processed" WITH
+    invoice-id : inv-id
+    customer   : customer
+    amount     : amount
+    duration-ms: elapsed
+  STOP RUN
+END-PROCEDURE

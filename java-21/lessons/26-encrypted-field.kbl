@@ -1,0 +1,29 @@
+NOTE:
+  Tutorial 26 — TEXT SENSITIVE ENCRYPTED USING ... KEY  (SPEC §19.3 / gap G5)
+  A sensitive field can carry an encryption declaration naming the algorithm and the key
+  source field:
+
+      pan : TEXT(19) SENSITIVE ENCRYPTED USING AES-256-GCM KEY pan-key
+
+  This records the algorithm + key on the field as auditable metadata. NOTE: the at-rest
+  cipher itself (the ENCRYPT() / DECRYPT() expression builtins, §19.3) is NOT yet
+  implemented — in memory the value is held as plain TEXT, so DISPLAY shows it verbatim.
+  This lesson proves the DECLARATION parses, type-checks, and the field behaves as TEXT.
+
+  Gap G5: the ENCRYPTED USING ... KEY field clause was documented but `--check` rejected it
+  (the lexer also splits AES-256-GCM on the hyphen-before-digit; parseAlgorithmName rejoins it).
+END-NOTE
+
+PROGRAM EncryptedField
+  VERSION "1.0"
+
+DATA:
+  pan-key : TEXT SENSITIVE
+  pan     : TEXT(19) SENSITIVE ENCRYPTED USING AES-256-GCM KEY pan-key
+
+PROCEDURE Main:
+  MOVE "secret-key-material" TO pan-key
+  MOVE "4111111111111111"    TO pan
+  DISPLAY "pan = " pan
+  STOP RUN
+END-PROCEDURE

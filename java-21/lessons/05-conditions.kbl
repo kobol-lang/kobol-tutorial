@@ -1,0 +1,53 @@
+NOTE:
+  Tutorial 05 — Named Conditions (COBOL 88-level)  (SPEC §4.3)
+  A CONDITION names a boolean test on a field. Multi-value tests with OR/AND,
+  and comparisons against negative thresholds, are all supported.
+END-NOTE
+
+PROGRAM Conditions
+  VERSION "1.0"
+
+RECORD Account:
+  account-id   : INTEGER
+  status-code  : TEXT(1)
+    CONDITION Active   WHEN status-code = "A"
+    CONDITION Inactive WHEN status-code = "I" OR status-code = "D"
+    CONDITION Frozen   WHEN status-code = "F"
+  balance      : MONEY(12.2)
+    CONDITION Overdrawn  WHEN balance < 0
+    CONDITION LowBalance WHEN balance < 100
+
+DATA:
+  acct : Account
+
+PROCEDURE Main:
+  MOVE 1001 TO acct.account-id
+  MOVE "A"  TO acct.status-code
+  MOVE 50.00 TO acct.balance
+
+  IF acct.Active:
+    DISPLAY "account " acct.account-id " is active"
+  END-IF
+
+  IF acct.LowBalance:
+    DISPLAY "account " acct.account-id " low balance: " acct.balance
+  END-IF
+
+  -- multi-value condition: "I" OR "D"
+  MOVE "D" TO acct.status-code
+  IF acct.Inactive:
+    DISPLAY "account is inactive (status I or D)"
+  END-IF
+
+  -- negative-threshold condition with a negative MONEY value
+  MOVE -10.00 TO acct.balance
+  IF acct.Overdrawn:
+    DISPLAY "account overdrawn: " acct.balance
+  END-IF
+
+  MOVE "F" TO acct.status-code
+  IF acct.Frozen:
+    DISPLAY "account now frozen"
+  END-IF
+  STOP RUN
+END-PROCEDURE

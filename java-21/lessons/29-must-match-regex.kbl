@@ -1,0 +1,40 @@
+NOTE:
+  Tutorial 29 — MUST MATCH regex quantifiers  (SPEC §19.1 / gap G8)
+  VALIDATE ... MUST MATCH "pattern" checks a value against a regex. A regex quantifier
+  like {8,20} collides with Kobol string interpolation ({expr}). Two spec-correct ways to
+  write a literal brace:
+
+    1. Escape the braces in a normal "..." string (the §19.1 canonical form):
+         MUST MATCH "[A-Z0-9]\{8,20\}"
+    2. Use a raw single-quoted '...' string (no interpolation at all):
+         MUST MATCH '[A-Z0-9]{8,20}'
+
+  An UNESCAPED { inside a "..." string is interpolation by design and is rejected — the
+  lexer cannot context-detect "this brace is regex, not interpolation".
+
+  Gap G8: this was NOT a compiler bug — the documented escapes already work. Verified and
+  closed as SPEC-ONLY. This lesson shows both working escape hatches.
+END-NOTE
+
+PROGRAM MustMatchRegex
+  VERSION "1.0"
+
+DATA:
+  code : TEXT = "ABCD123456"
+
+PROCEDURE Check USING c : TEXT:
+  VALIDATE c:
+    MUST MATCH "[A-Z0-9]\{8,20\}"
+END-PROCEDURE
+
+PROCEDURE CheckRaw USING c : TEXT:
+  VALIDATE c:
+    MUST MATCH '[A-Z0-9]{8,20}'
+END-PROCEDURE
+
+PROCEDURE Main:
+  DO Check USING code
+  DO CheckRaw USING code
+  DISPLAY "both patterns validated: " code
+  STOP RUN
+END-PROCEDURE

@@ -1,0 +1,57 @@
+NOTE:
+  Tutorial 07 — String Operations  (SPEC §11, §17.1)
+  English-prose string functions (the readability thesis), SPLIT, and interpolation.
+END-NOTE
+
+PROGRAM Strings
+  VERSION "1.0"
+
+DATA:
+  first-name : TEXT = "Ada"
+  last-name  : TEXT = "Lovelace"
+  full-name  : TEXT
+  upper      : TEXT
+  lower      : TEXT
+  trimmed    : TEXT
+  len        : INTEGER
+  sub        : TEXT
+  pos        : INTEGER
+  rev        : TEXT
+  csv        : TEXT = "GL-001-0042"
+  parts      : LIST OF TEXT
+
+PROCEDURE Main:
+  -- Prose forms (SPEC §11): no parentheses, reads like business prose.
+  COMPUTE full-name = COMBINE first-name " " last-name
+  COMPUTE upper     = UPPERCASE full-name
+  COMPUTE lower     = LOWERCASE full-name
+  COMPUTE trimmed   = TRIM "   padded   "
+  COMPUTE len       = LENGTH full-name
+  COMPUTE sub       = SUBSTRING full-name FROM 1 FOR 3
+  COMPUTE pos       = FIND "Love" IN full-name
+  COMPUTE rev       = REVERSE first-name
+
+  DISPLAY "combine   : " full-name
+  DISPLAY "upper     : " upper
+  DISPLAY "lower     : " lower
+  DISPLAY "trim      : '" trimmed "'"
+  DISPLAY "length    : " len
+  DISPLAY "substring : " sub
+  DISPLAY "find      : " pos
+  DISPLAY "reverse   : " rev
+
+  -- SPLIT a delimited code into a LIST OF TEXT, then read elements back by their
+  -- 1-based index (§11.2). The prose `SPLIT … BY …` form and `parts[i]` indexing
+  -- both work now (formerly #v2 prose / #v7 indexing — fixed 2026-06-07).
+  LET parts = SPLIT csv BY "-"
+  DISPLAY "  part 1   : " parts[1]
+  DISPLAY "  part 2   : " parts[2]
+  DISPLAY "  part 3   : " parts[3]
+  FOR EACH seg IN parts:
+    DISPLAY "  segment : " seg
+  END-FOR
+
+  -- String interpolation (§17.1)
+  DISPLAY "Hello, {first-name} {last-name}! Name is {len} chars."
+  STOP RUN
+END-PROCEDURE

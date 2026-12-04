@@ -1,0 +1,44 @@
+NOTE:
+  Kobol 8 lesson 07 — lists, maps, pipelines.
+  SUM reduces through BigDecimal. ADD stores record copies, not aliases.
+END-NOTE
+
+PROGRAM Collections
+  VERSION "1.0"
+
+RECORD Entry:
+  name   : TEXT(20)
+  amount : MONEY(12,2)
+  paid   : BOOLEAN
+
+DATA:
+  entries     : LIST OF Entry
+  draft       : Entry
+  unpaid      : MONEY(12,2) = 0
+  region-map  : MAP OF TEXT TO TEXT
+  region      : TEXT
+
+PROCEDURE Main:
+  PERFORM Seed
+
+  DISPLAY "entries : " entries.LENGTH
+  COMPUTE unpaid = entries FILTER WHERE NOT paid TRANSFORM TO amount SUM
+  DISPLAY "unpaid  : " unpaid
+
+  PUT "north" TO region-map WITH KEY "alpha"
+  GET region-map KEY "alpha" INTO region
+  DISPLAY "region  : " region
+  STOP RUN
+END-PROCEDURE
+
+PROCEDURE Seed:
+  MOVE "alpha" TO draft.name
+  MOVE 40.00  TO draft.amount
+  MOVE FALSE  TO draft.paid
+  ADD draft TO entries
+
+  MOVE "beta" TO draft.name
+  MOVE 60.00 TO draft.amount
+  MOVE TRUE  TO draft.paid
+  ADD draft TO entries
+END-PROCEDURE

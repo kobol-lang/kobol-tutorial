@@ -1,0 +1,19 @@
+PROGRAM ProbeSum
+  VERSION "1.0"
+RECORD Sale:
+  product : TEXT(20)
+  amount  : MONEY(12.2)
+  paid    : BOOLEAN
+DATA:
+  sales        : LIST OF Sale
+  one-sale     : Sale
+  unpaid-total : MONEY(14.2) = 0
+PROCEDURE Main:
+  MOVE "Widget" TO one-sale.product
+  MOVE 100.00 TO one-sale.amount
+  MOVE FALSE TO one-sale.paid
+  ADD one-sale TO sales
+  COMPUTE unpaid-total = sales FILTER WHERE NOT paid TRANSFORM TO amount SUM
+  DISPLAY "unpaid total: " unpaid-total
+  STOP RUN
+END-PROCEDURE

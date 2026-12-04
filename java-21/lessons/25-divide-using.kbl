@@ -1,0 +1,35 @@
+NOTE:
+  Tutorial 25 — DIVIDE-USING <mode> BY  (SPEC §12.2 / gap G4)
+  Division (/) rounds HALF-EVEN ("banker's rounding") by default. Override the rounding
+  mode for a single division with the infix DIVIDE-USING <mode> BY form:
+
+      COMPUTE up = total DIVIDE-USING UP BY count
+
+  Modes: HALF-EVEN, HALF-UP, HALF-DOWN, UP, DOWN, CEILING, FLOOR. The result is computed
+  at the dividend's scale, so 10 (scale 0) / 3 = 3 (HALF-EVEN) but 4 (UP).
+
+  Gap G4: DIVIDE-USING was documented but `--check` rejected it. Lowered to
+  BinaryExpr(DIVIDE, dividingMode=mode) — reuses every operand-coercion/decimal path that
+  `/` already has (no new builtin, both backends bypass MathContext for the explicit mode).
+END-NOTE
+
+PROGRAM DivideUsing
+  VERSION "1.0"
+
+DATA:
+  even    : DECIMAL(12,4)
+  up      : DECIMAL(12,4)
+  ceiling : DECIMAL(12,4)
+  floor   : DECIMAL(12,4)
+
+PROCEDURE Main:
+  COMPUTE even    = 10 / 3
+  COMPUTE up      = 10 DIVIDE-USING UP BY 3
+  COMPUTE ceiling = 10 DIVIDE-USING CEILING BY 3
+  COMPUTE floor   = 10 DIVIDE-USING FLOOR BY 3
+  DISPLAY "10 / 3 default (HALF-EVEN) = " even
+  DISPLAY "10 / 3 UP                  = " up
+  DISPLAY "10 / 3 CEILING             = " ceiling
+  DISPLAY "10 / 3 FLOOR               = " floor
+  STOP RUN
+END-PROCEDURE

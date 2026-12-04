@@ -1,0 +1,24 @@
+NOTE:
+  Kobol 8 lesson 25 — DIVIDE-USING. Per-expression rounding modes for division.
+END-NOTE
+
+PROGRAM DivideUsing
+  VERSION "1.0"
+
+DATA:
+  even    : DECIMAL(12,4)
+  up      : DECIMAL(12,4)
+  ceiling : DECIMAL(12,4)
+  floor   : DECIMAL(12,4)
+
+PROCEDURE Main:
+  COMPUTE even    = 10 / 3
+  COMPUTE up      = 10 DIVIDE-USING UP BY 3
+  COMPUTE ceiling = 10 DIVIDE-USING CEILING BY 3
+  COMPUTE floor   = 10 DIVIDE-USING FLOOR BY 3
+  DISPLAY "10 / 3 default (HALF-EVEN) = " even
+  DISPLAY "10 / 3 UP                  = " up
+  DISPLAY "10 / 3 CEILING             = " ceiling
+  DISPLAY "10 / 3 FLOOR               = " floor
+  STOP RUN
+END-PROCEDURE

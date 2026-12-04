@@ -1,0 +1,32 @@
+NOTE:
+  Kobol 8 lesson 04 — records and named conditions.
+  CONDITION gives a boolean business name to a field test.
+END-NOTE
+
+PROGRAM Records
+  VERSION "1.0"
+
+RECORD Bin:
+  code         : TEXT(8)
+  count        : INTEGER
+    CONDITION Full WHEN count >= 100
+  stock-value  : MONEY(12,2)
+    CONDITION HighValue WHEN stock-value > 1000
+
+DATA:
+  current-bin : Bin
+
+PROCEDURE Main:
+  MOVE "A-17" TO current-bin.code
+  MOVE 120  TO current-bin.count
+  MOVE 1500 TO current-bin.stock-value
+
+  DISPLAY "bin " current-bin.code " count " current-bin.count
+  IF current-bin.Full:
+    DISPLAY "bin is full"
+  END-IF
+  IF current-bin.HighValue:
+    DISPLAY "bin holds high-value stock"
+  END-IF
+  STOP RUN
+END-PROCEDURE

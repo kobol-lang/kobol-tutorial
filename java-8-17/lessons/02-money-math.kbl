@@ -1,0 +1,27 @@
+NOTE:
+  Kobol 8 lesson 02 — exact money math.
+  MONEY uses BigDecimal. No binary floating-point drift.
+END-NOTE
+
+PROGRAM MoneyMath
+  VERSION "1.0"
+
+DEFINE DISCOUNT-RATE : DECIMAL = 12.5
+
+DATA:
+  subtotal : MONEY(12,2) = 1250.00
+  discount : MONEY(12,2) = 0
+  total    : MONEY(12,2) = 0
+  items    : INTEGER     = 0
+
+PROCEDURE Main:
+  COMPUTE discount = subtotal * DISCOUNT-RATE / 100
+  SUBTRACT discount FROM subtotal
+  MOVE subtotal TO total
+  ADD 3 TO items
+
+  DISPLAY "discount : " discount
+  DISPLAY "total    : " total
+  DISPLAY "items    : " items
+  STOP RUN
+END-PROCEDURE

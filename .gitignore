@@ -1,0 +1,37 @@
+# Kobol compiler and project output
+**/build/
+**/out/
+**/probes/out/
+
+# Resolved or generated project dependencies
+**/lib/
+**/.kobol-dependencies
+**/kobol-deps.json
+
+# JVM and package output
+*.class
+*.jar
+*.log
+
+# Generated example data
+java-21/examples/data/REPORTFILE.txt
+java-21/out/inv-doc.xml
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and editor state
+.idea/
+.vscode/
+*.iml
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+*.swp

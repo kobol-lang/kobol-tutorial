@@ -1,0 +1,44 @@
+NOTE:
+  Tutorial 04 — Control Flow  (SPEC §8.6-8.9)
+  IF / ELSE IF / ELSE, WHILE, FOR EACH, REPEAT.
+END-NOTE
+
+PROGRAM ControlFlow
+  VERSION "1.0"
+
+DATA:
+  balance      : MONEY(12.2) = 250.00
+  counter      : INTEGER = 0
+  numbers      : LIST OF INTEGER
+
+PROCEDURE Main:
+  -- IF / ELSE IF / ELSE
+  IF balance > 0:
+    DISPLAY "positive balance"
+  ELSE IF balance = 0:
+    DISPLAY "zero balance"
+  ELSE:
+    DISPLAY "negative balance"
+  END-IF
+
+  -- WHILE
+  MOVE 0 TO counter
+  WHILE counter < 3:
+    DISPLAY "while iteration " counter
+    ADD 1 TO counter
+  END-WHILE
+
+  -- FOR EACH over a list
+  ADD 10 TO numbers
+  ADD 20 TO numbers
+  ADD 30 TO numbers
+  FOR EACH n IN numbers:
+    DISPLAY "for-each value " n
+  END-FOR
+
+  -- REPEAT n TIMES
+  REPEAT 3 TIMES:
+    DISPLAY "repeat tick"
+  END-REPEAT
+  STOP RUN
+END-PROCEDURE

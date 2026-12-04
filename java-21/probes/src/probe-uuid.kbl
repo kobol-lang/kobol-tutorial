@@ -1,0 +1,11 @@
+PROGRAM ProbeUuid
+  VERSION "1.0"
+DATA:
+  transaction-id : UUID
+PROCEDURE Main:
+  LET transaction-id = UUID-GENERATE()
+  IF transaction-id <> UUID-NIL():
+    DISPLAY "uuid ok: " transaction-id
+  END-IF
+  STOP RUN
+END-PROCEDURE

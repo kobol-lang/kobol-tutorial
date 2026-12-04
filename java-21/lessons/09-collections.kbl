@@ -1,0 +1,69 @@
+NOTE:
+  Tutorial 09 — Collections & Pipelines  (SPEC §13)
+  LIST append + LENGTH, FILTER/SORT/TAKE and FILTER/TRANSFORM/SUM pipelines,
+  and MAP PUT/GET. SUM is an exact BigDecimal reduce (§12.5).
+
+  Value semantics (§4.2): `ADD rec TO list` stores an independent COPY, so a reused
+  record buffer can be mutated and appended repeatedly without aliasing the prior entries.
+END-NOTE
+
+PROGRAM Collections
+  VERSION "1.0"
+
+RECORD Sale:
+  product : TEXT(20)
+  amount  : MONEY(12.2)
+  paid    : BOOLEAN
+
+DATA:
+  sales        : LIST OF Sale
+  top          : LIST OF Sale
+  one-sale     : Sale
+  unpaid-total : MONEY(14.2) = 0
+  region-map   : MAP OF TEXT TO TEXT
+  region       : TEXT
+
+PROCEDURE Main:
+  PERFORM Seed
+
+  DISPLAY "count: " sales.LENGTH
+
+  FOR EACH s IN sales:
+    DISPLAY "  " s.product " = " s.amount " paid=" s.paid
+  END-FOR
+
+  -- Pipeline reduce: filter unpaid, project to amount, sum exactly (§13.1, §12.5)
+  COMPUTE unpaid-total = sales FILTER WHERE NOT paid TRANSFORM TO amount SUM
+  DISPLAY "unpaid total: " unpaid-total
+
+  -- Pipeline projection: unpaid sales, largest first, top 5
+  COMPUTE top = sales FILTER WHERE NOT paid SORT BY amount DESCENDING TAKE 5
+  DISPLAY "--- unpaid, largest first ---"
+  FOR EACH s IN top:
+    DISPLAY "  " s.product " = " s.amount
+  END-FOR
+
+  -- MAP PUT / GET (§13.2)
+  PUT "North" TO region-map WITH KEY "Widget"
+  PUT "South" TO region-map WITH KEY "Gizmo"
+  GET region-map KEY "Gizmo" INTO region
+  DISPLAY "Gizmo region: " region
+  STOP RUN
+END-PROCEDURE
+
+PROCEDURE Seed:
+  MOVE "Widget" TO one-sale.product
+  MOVE 100.00   TO one-sale.amount
+  MOVE FALSE    TO one-sale.paid
+  ADD one-sale TO sales
+
+  MOVE "Gadget" TO one-sale.product
+  MOVE 250.00   TO one-sale.amount
+  MOVE TRUE     TO one-sale.paid
+  ADD one-sale TO sales
+
+  MOVE "Gizmo"  TO one-sale.product
+  MOVE 75.00    TO one-sale.amount
+  MOVE FALSE    TO one-sale.paid
+  ADD one-sale TO sales
+END-PROCEDURE

@@ -1,0 +1,18 @@
+NOTE:
+  Kobol 8 lesson 01 — start here.
+  One program, one procedure, one STOP RUN. Same language, Java 8 target.
+END-NOTE
+
+PROGRAM StartHere
+  VERSION "1.0"
+
+DATA:
+  distribution : TEXT    = "kobol-8"
+  bytecode     : INTEGER = 52
+
+PROCEDURE Main:
+  DISPLAY "distribution : " distribution
+  DISPLAY "bytecode     : " bytecode
+  DISPLAY "Java 8 runtime. Kobol language unchanged."
+  STOP RUN
+END-PROCEDURE

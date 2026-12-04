@@ -1,0 +1,83 @@
+NOTE:
+  Tutorial 08 — Numeric Functions  (SPEC §12)
+  Exact BigDecimal arithmetic: ROUND, ABS, MAX, MIN, MOD, SQRT, POWER, SIGN, FLOOR, CEIL.
+  INTEGER literals coerce to DECIMAL at the call boundary (e.g. SQRT(16), POWER(2, 8)).
+
+  This lesson uses the SPEC §12 English-prose forms (SQRT amount, ROUND amount TO 2,
+  MAX a, b, MOD total BY divisor, POWER base BY exponent) — the readability surface.
+  These now parse for numeric builtins too, not just string builtins (formerly #v2 —
+  fixed 2026-06-07); the FUNC(args) call form still works as an alternative.
+
+  POWER and SIGN — formerly VerifyError landmines (#v5/#v8) — now compile and run; both
+  are exercised below, alongside the `**` operator.
+
+  Integer-operand arithmetic into a DECIMAL/MONEY field (e.g. COMPUTE d = 7 / 2) compiles too
+  (formerly a VerifyError — #v11, fixed 2026-06-07): the receiving field governs precision, so
+  the result is BigDecimal and `/` rounds HALF-EVEN. Shown near the end.
+
+  §12.4 WITH PRECISION blocks (formerly rejected — #v10, fixed 2026-06-07): a block can
+  set a precision for its intermediate BigDecimal operations, either by an integer literal
+  (WITH PRECISION 5) or a named preset (DECIMAL128); the block closes with END-WITH (the
+  spec terminator) or END-PRECISION. Shown at the end.
+END-NOTE
+
+PROGRAM Numeric
+  VERSION "1.0"
+
+DATA:
+  amount    : DECIMAL(12,4) = 2.5455
+  a-val     : DECIMAL(10,2) = 12.34
+  b-val     : DECIMAL(10,2) = 56.78
+  neg-val   : DECIMAL(10,2) = -8.50
+  rounded   : DECIMAL(12,2)
+  abs-val   : DECIMAL(10,2)
+  maximum   : DECIMAL(10,2)
+  minimum   : DECIMAL(10,2)
+  remainder : INTEGER
+  root      : DECIMAL(12,4)
+  raised    : DECIMAL(12,4)
+  powered   : DECIMAL(12,4)
+  the-sign  : INTEGER
+  ten       : DECIMAL(20,10) = 10.0
+  ratio     : DECIMAL(20,10)
+  int-div   : DECIMAL(12,2)
+  int-sum   : DECIMAL(12,2)
+
+PROCEDURE Main:
+  COMPUTE rounded   = ROUND amount TO 2
+  COMPUTE abs-val   = ABS neg-val
+  COMPUTE maximum   = MAX a-val, b-val
+  COMPUTE minimum   = MIN a-val, b-val
+  COMPUTE remainder = MOD 17 BY 5
+  COMPUTE root      = SQRT 16           -- integer arg coerces to DECIMAL
+  COMPUTE raised    = 2.0 ** 8.0        -- exponentiation operator (= 256)
+  COMPUTE powered   = POWER 2 BY 8      -- POWER builtin (= 256); integer args coerce to DECIMAL
+  COMPUTE the-sign  = SIGN neg-val      -- -1, 0, or 1 (an INTEGER)
+
+  DISPLAY "round(2.5455,2) : " rounded
+  DISPLAY "abs(-8.50)      : " abs-val
+  DISPLAY "max             : " maximum
+  DISPLAY "min             : " minimum
+  DISPLAY "mod 17 by 5     : " remainder
+  DISPLAY "sqrt(16)        : " root
+  DISPLAY "2.0 ** 8.0      : " raised
+  DISPLAY "power(2,8)      : " powered
+  DISPLAY "sign(-8.50)     : " the-sign
+
+  -- §12.4 WITH PRECISION: cap the division at 5 significant digits.
+  -- Inside the block 10.0 / 3 = 3.3333; outside, the divide keeps the dividend's scale.
+  WITH PRECISION 5 ROUNDING HALF-EVEN:
+    COMPUTE ratio = ten / 3
+  END-WITH
+  DISPLAY "10.0/3 @ prec 5 : " ratio
+
+  -- #v11 (fixed 2026-06-07): integer-operand arithmetic into a DECIMAL target now compiles.
+  -- The receiving DECIMAL governs precision (spec §12), so the result is BigDecimal — `/` uses
+  -- the HALF-EVEN default. A literal dividend has scale 0, so 7 / 2 = 4 (3.5 → even), not the
+  -- integer-truncated 3; + and * are exact. (Formerly a VerifyError at class load.)
+  COMPUTE int-div = 7 / 2
+  COMPUTE int-sum = 10 + 3
+  DISPLAY "7 / 2  (decimal) : " int-div
+  DISPLAY "10 + 3 (decimal) : " int-sum
+  STOP RUN
+END-PROCEDURE

@@ -1,0 +1,19 @@
+NOTE:
+  Kobol 8 lesson 28 — PARSE XML ... NAMESPACES. Prefix mappings and root namespace validation.
+END-NOTE
+
+PROGRAM ParseXmlNamespaces
+  VERSION "1.0"
+
+RECORD Doc:
+  id : INTEGER
+
+DATA:
+  xml : TEXT = '<Doc xmlns="urn:good"><id>5</id></Doc>'
+  d   : Doc
+
+PROCEDURE Main:
+  PARSE XML xml INTO d AS Doc NAMESPACES "p" : "urn:good"
+  DISPLAY "parsed id = " d.id
+  STOP RUN
+END-PROCEDURE
