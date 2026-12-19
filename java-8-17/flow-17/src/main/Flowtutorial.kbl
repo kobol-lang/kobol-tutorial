@@ -1,6 +1,6 @@
 PROGRAM Flowtutorial
 
-IMPORT dev.kobol.flow.sm.LocalFlowRuntime
+IMPORT org.kobol_lang.flow.sm.LocalFlowRuntime
 
 DEFINE FLOW "Order":
   INITIAL STATE "New"

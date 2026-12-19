@@ -78,6 +78,10 @@ installed `kobol` CLI and the runtime jars under
 `.\gradlew.bat :compiler:installLocal` from `kobol/` before running, to validate against the
 latest compiler.
 
+The banking project also runs `src/test/*.kbl` with `kobol test`. Java remains
+the Testcontainers adapter harness. Kobol owns behavior assertions in the
+tracked `tests/banking-platform/BankingDomainTests.kbl`.
+
 ## Other Runnable Assets
 
 ### Basic examples

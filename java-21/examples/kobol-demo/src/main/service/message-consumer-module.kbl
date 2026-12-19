@@ -1,0 +1,9 @@
+MODULE demo.messaging
+
+IMPORT org.kobol_lang.messaging.MessageConsumer
+
+PROCEDURE Register USING consumer : MessageConsumer:
+  CONSUME USING consumer AS message:
+    DISPLAY "received"
+  END-CONSUME
+END-PROCEDURE

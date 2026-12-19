@@ -28,7 +28,7 @@ NOTE:
   W237 already handles.
 END-NOTE
 
-IMPORT "dev.kobol.testfixture.KotlinNullableApiKt" AS KN
+IMPORT "org.kobol_lang.testfixture.KotlinNullableApiKt" AS KN
 
 DATA:
   maybe   : TEXT     -- maybeNull()     -> String?  : nullable -> W237

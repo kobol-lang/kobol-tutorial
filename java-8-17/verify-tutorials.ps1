@@ -94,8 +94,8 @@ function Get-Jdk([int] $Major) {
 
 function Invoke-Build([string] $Selection) {
     $tasks = @()
-    if ($Selection -in @('8', 'all')) { $tasks += ':targets:j8:facade:jar' }
-    if ($Selection -in @('17', 'all')) { $tasks += ':targets:j17:facade:jar' }
+    if ($Selection -in @('8', 'all')) { $tasks += ':targets:j8:facade-8:jar' }
+    if ($Selection -in @('17', 'all')) { $tasks += ':targets:j17:facade-17:jar' }
 
     Write-Host "Building CLI jars: $($tasks -join ', ')"
     $gradlew = Join-Path $repo 'gradlew.bat'

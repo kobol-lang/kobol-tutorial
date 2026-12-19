@@ -12,5 +12,5 @@ java-target = "21"
 fat-jar = true
 
 [dependencies]
-"dev.kobol.flow:kobol-flow-core" = "0.1.0-SNAPSHOT"
-"dev.kobol.flow:kobol-flow-sm" = "0.1.0-SNAPSHOT"
+"org.kobol-lang.flow:kobol-flow-core" = "0.1.6-SNAPSHOT"
+"org.kobol-lang.flow:kobol-flow-sm" = "0.1.6-SNAPSHOT"

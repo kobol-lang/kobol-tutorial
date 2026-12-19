@@ -79,3 +79,7 @@ Run the centralized examples with the exact target JVM:
 Lesson 09 exercises the platform-thread shim on both targets. Syntax matches the
 Java 21 line; only runtime scheduling changes. Lessons 23 and 27 stay EOF-safe so
 the harness never blocks.
+
+The banking project runs the tracked Kobol tests on Java 8 and Java 17. Java
+remains responsible for Testcontainers and adapter construction. Kobol tests
+own behavior assertions for the production domain module.

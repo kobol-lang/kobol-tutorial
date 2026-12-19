@@ -12,6 +12,14 @@
 *.class
 *.jar
 *.log
+*.err.log
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*private*.asc
+maven-secrets.env
 
 # Generated example data
 java-21/examples/data/REPORTFILE.txt
@@ -35,3 +43,16 @@ Thumbs.db
 *.tmp
 *.temp
 *.swp
+
+# Internal working docs, not public tutorials
+WORKLOG.md
+TODO.md
+NO-COMMIT.md
+NO-COMMIT*
+**/*_PLAN.md
+**/*PLAN.md
+
+# Local end-to-end capability validation. Ignore until public Maven artifacts exist.
+java-8-17/projects/
+java-21/projects/
+projects-common/
