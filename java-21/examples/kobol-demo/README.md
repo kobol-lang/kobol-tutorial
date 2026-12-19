@@ -142,8 +142,9 @@ CONSUME USING consumer AS message:
 END-CONSUME
 ```
 
-`WITH OPERATION` closes its span on success and failure. A transaction cannot capture
-caller-local variables. `PUBLISH` accepts an immutable `MessageEnvelope`; it never
-implies retry, routing, transaction ownership, or outbox behavior.
+`WITH OPERATION` closes its span on success and failure. A transaction may
+capture caller-local values by immutable value through explicit callback
+parameters. `PUBLISH` accepts an immutable `MessageEnvelope`; it never implies
+retry, routing, transaction ownership, or outbox behavior.
 Normal consumer completion acknowledges once. Use `RETRY MESSAGE` for bounded
 redelivery or `REJECT MESSAGE` for dead-letter handling.

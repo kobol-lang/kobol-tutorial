@@ -1,7 +1,7 @@
 # Kobol Tutorial — Worked Examples from the Language Spec
 
 Runnable, feature-by-feature examples built straight from
-[LANGUAGE_SPEC.md](../../kobol/docs/LANGUAGE_SPEC.md). The goal: one compilable **and**
+[LANGUAGE_SPEC.md](https://github.com/kobol-lang/kobol/blob/main/docs/LANGUAGE_SPEC.md). The goal: one compilable **and**
 runnable program per language feature, written in the **spec-canonical syntax** an outsider
 would type from the docs.
 
@@ -50,7 +50,8 @@ nearest working form and notes the deviation inline, with the full analysis in
 v1 — now passes: UUID is implemented. Lessons 22–30 exercise the compiler spec-gaps
 **G1–G9** (forms the spec documented but `--check` previously rejected); G1–G7 + G9 are now
 implemented and G8 was already correct (escaped/raw forms). See
-[../../kobol/extension/EXTENSION_UPGRADE_PLAN.md](../../kobol/extension/EXTENSION_UPGRADE_PLAN.md).
+[LANGUAGE_SPEC.md](https://github.com/kobol-lang/kobol/blob/main/docs/LANGUAGE_SPEC.md) and the compiler's tracked
+regression tests.
 
 > Writing lesson 27 surfaced a further type-check-pass→`VerifyError` miscompile: `IF NOT
 > CONFIRM "...{n}..."` left the `NOT` operand un-type-checked, so an interpolated INTEGER
@@ -63,7 +64,7 @@ implemented and G8 was already correct (escaped/raw forms). See
 > so an INTEGER (`long`) arg landed where the method descriptor said `BigDecimal`. Fixed with
 > a shared `emitProcArgs` per-arg coercion in both backends (the same widening the VARIANT
 > path already used); the lesson now uses the spec-canonical int form (`USING -5`). See
-> EXTENSION_UPGRADE_PLAN.md (G10).
+> the compiler's tracked regression tests.
 
 ## Running
 

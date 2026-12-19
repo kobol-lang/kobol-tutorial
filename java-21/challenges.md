@@ -1,7 +1,7 @@
 # Kobol Tutorial — Spec Accuracy Challenges
 
 I set out to build a compilable **and** runnable example of every feature in
-[LANGUAGE_SPEC.md](../../kobol/docs/LANGUAGE_SPEC.md), following the spec as the source
+[LANGUAGE_SPEC.md](https://github.com/kobol-lang/kobol/blob/main/docs/LANGUAGE_SPEC.md), following the spec as the source
 of truth. This file records every place where the spec and the actual compiler
 disagree — i.e. where I had to deviate from the documented syntax/behaviour to get a
 working program, or where the documented feature does not work at all.

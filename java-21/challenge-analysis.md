@@ -7,8 +7,8 @@ This document does three things:
    **developer-ergonomics impact (0–10)**, and gives a verdict on **whether the spec or
    the compiler is the "right" one** — i.e. which side should change.
 2. It aggregates those scores into an overall ergonomics picture.
-3. It reviews [kobol/docs/ANALYSIS.md](../../kobol/docs/ANALYSIS.md) as a hostile outsider
-   would — the design pitch versus what a first-time author actually hits.
+3. It reviews the public language specification as a hostile outsider would:
+   the design promise versus what a first-time author actually hits.
 
 **The framing that matters.** The researcher's premise was: *"I follow the spec and the
 code, so I get compilable and runnable examples."* That premise failed 21 out of ~22

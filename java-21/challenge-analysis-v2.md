@@ -2,7 +2,7 @@
 
 After all 22 challenges in [challenge-analysis.md](challenge-analysis.md) were marked
 `✅ FIXED`, the tutorial examples in [examples/](examples/) were **rewritten from the spec
-again**, as an outsider would: take [LANGUAGE_SPEC.md](../../kobol/docs/LANGUAGE_SPEC.md) as
+again**, as an outsider would: take [LANGUAGE_SPEC.md](https://github.com/kobol-lang/kobol/blob/main/docs/LANGUAGE_SPEC.md) as
 the source of truth, type the documented form, compile + run. The v1 workarounds were
 removed and the spec-canonical syntax restored everywhere.
 
@@ -137,9 +137,9 @@ Ergonomics rubric (0 = hostile … 10 = spec and compiler agree).
 - **I expected (spec §12):** `POWER(2, 8)` → 256, the decimal exponentiation builtin.
 - **What actually happened:** `VerifyError` at load **regardless of argument types**
   (`POWER(2,8)`, `POWER(2.0,8)`, `POWER(2.0,8.0)` all fail). Root cause:
-  [`AsmEmitter.Expr.kt:579-581`](../../kobol/compiler/src/main/kotlin/org/kobol_lang/codegen/AsmEmitter.Expr.kt#L579)
+  [`AsmEmitter.Expr.kt`](https://github.com/kobol-lang/kobol/blob/main/compiler/src/main/kotlin/org/kobol_lang/codegen/AsmEmitter.Expr.kt)
   emits the integer overload `KobolMath.power(JJ)J` for the `POWER` *builtin*, while the
-  TypeChecker types `POWER` as `DECIMAL`   ([`TypeChecker.kt:1169`](../../kobol/compiler/src/main/kotlin/org/kobol_lang/semantic/TypeChecker.kt#L1169)).
+  TypeChecker types `POWER` as `DECIMAL`   ([`TypeChecker.kt`](https://github.com/kobol-lang/kobol/blob/main/compiler/src/main/kotlin/org/kobol_lang/semantic/TypeChecker.kt)).
   The args/return are `BigDecimal` but the call is `(JJ)J` → operand-stack mismatch. The
   `**` *operator* path (`AsmEmitter.Expr.kt:297`, `KobolMath.power(BigDecimal, I)`) is
   correct — `2.0 ** 8.0` → `256.0000`.
