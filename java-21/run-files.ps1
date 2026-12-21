@@ -11,8 +11,16 @@ $root = $PSScriptRoot
 $workspace = Split-Path -Parent (Split-Path -Parent $root)
 $source = if ([IO.Path]::IsPathRooted($SourceDir)) { $SourceDir } else { Join-Path $root $SourceDir }
 $output = if ([IO.Path]::IsPathRooted($OutputDir)) { $OutputDir } else { Join-Path $root $OutputDir }
-$jar = Join-Path $workspace 'kobol\compiler\build\libs\kobolc.jar'
-$runtime = Join-Path $workspace 'kobol\compiler\build\install\compiler\lib'
+$jar = if ($env:KOBOL_COMPILER_JAR) {
+    $env:KOBOL_COMPILER_JAR
+} else {
+    Join-Path $workspace 'kobol\compiler\build\libs\kobolc.jar'
+}
+$runtime = if ($env:KOBOL_RUNTIME_CLASSPATH) {
+    $env:KOBOL_RUNTIME_CLASSPATH
+} else {
+    Join-Path $workspace 'kobol\compiler\build\install\compiler\lib\*'
+}
 
 if (-not $Java) {
     $Java = Get-ChildItem 'C:\Program Files\Eclipse Adoptium' -Directory -ErrorAction SilentlyContinue |
@@ -46,7 +54,7 @@ foreach ($file in $files) {
     $separator = [IO.Path]::PathSeparator
     Push-Location $source
     try {
-        $run = $null | & $Java -cp "$output$separator$runtime\*" $class 2>&1 | Out-String
+        $run = $null | & $Java -cp "$output$separator$runtime" $class 2>&1 | Out-String
         $status = if ($LASTEXITCODE -eq 0) { 'PASS' } else { 'FAIL' }
     } finally {
         Pop-Location

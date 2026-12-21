@@ -31,7 +31,11 @@ $allResults = @()
 $failed = 0
 
 foreach ($target in $targets) {
-    $jar      = Join-Path $compact "targets/j$target/facade/build/libs/kobolc-$target.jar"
+    $jar      = if ($env:KOBOL_COMPACT_JAR) {
+        $env:KOBOL_COMPACT_JAR
+    } else {
+        Join-Path $compact "targets/j$target/facade/build/libs/kobolc-$target.jar"
+    }
     $install  = Join-Path $env:USERPROFILE ".kobol$target/bin/kobol-$target"
     if (Test-Path -LiteralPath "$install.bat") { $install = "$install.bat" }
     $installedJar = Join-Path $env:USERPROFILE ".kobol$target/lib/kobolc-$target.jar"

@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tutorials:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ["8", "17", "21"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.target }}
+
+      - name: Download Kobol 0.1.6
+        shell: pwsh
+        run: |
+          $target = '${{ matrix.target }}'
+          $toolchain = Join-Path $env:GITHUB_WORKSPACE 'toolchain'
+          New-Item -ItemType Directory -Force -Path $toolchain | Out-Null
+          if ($target -eq '21') {
+            $jar = Join-Path $toolchain 'kobolc.jar'
+            Invoke-WebRequest `
+              -Uri 'https://github.com/kobol-lang/kobol/releases/download/v0.1.6/kobolc-0.1.6.jar' `
+              -OutFile $jar
+            "KOBOL_COMPILER_JAR=$jar" >> $env:GITHUB_ENV
+            "KOBOL_RUNTIME_CLASSPATH=$jar" >> $env:GITHUB_ENV
+          } else {
+            $zip = Join-Path $toolchain "kobol-$target.zip"
+            Invoke-WebRequest `
+              -Uri "https://github.com/kobol-lang/kobol-compact/releases/download/v0.1.6/kobol-$target-0.1.6.zip" `
+              -OutFile $zip
+            Expand-Archive -LiteralPath $zip -DestinationPath $toolchain -Force
+            $jar = Join-Path $toolchain "lib/kobolc-$target.jar"
+            "KOBOL_COMPACT_JAR=$jar" >> $env:GITHUB_ENV
+          }
+
+      - name: Compile and run tutorials
+        shell: pwsh
+        run: |
+          $java = (Get-Command java).Source
+          if ('${{ matrix.target }}' -eq '21') {
+            ./java-21/run-all.ps1 -Java $java
+          } else {
+            ./java-8-17/run-all.ps1 -Target '${{ matrix.target }}' -Java $java
+          }

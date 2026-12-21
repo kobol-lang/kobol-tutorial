@@ -8,8 +8,16 @@ param(
 $ErrorActionPreference = "Continue"
 $root   = Split-Path -Parent $MyInvocation.MyCommand.Path
 $repo   = Join-Path $root "..\.."
-$jar    = Join-Path $repo "kobol\compiler\build\libs\kobolc.jar"
-$lib    = Join-Path $repo "kobol\compiler\build\install\compiler\lib"
+$jar    = if ($env:KOBOL_COMPILER_JAR) {
+    $env:KOBOL_COMPILER_JAR
+} else {
+    Join-Path $repo "kobol\compiler\build\libs\kobolc.jar"
+}
+$lib    = if ($env:KOBOL_RUNTIME_CLASSPATH) {
+    $env:KOBOL_RUNTIME_CLASSPATH
+} else {
+    Join-Path $repo "kobol\compiler\build\install\compiler\lib\*"
+}
 $exDir  = Join-Path $root "lessons"
 $outDir = Join-Path $root "out"
 New-Item -ItemType Directory -Force $outDir | Out-Null
@@ -42,7 +50,8 @@ foreach ($f in $files) {
     $cls = ([regex]::Matches($comp, "compiled to .*?([A-Za-z0-9_]+)\.class") | ForEach-Object { $_.Groups[1].Value } | Where-Object { $_ -notmatch '\$' } | Select-Object -Last 1)
     # Pipe $null so stdin hits EOF immediately — interactive reads (ACCEPT FROM TERMINAL,
     # CONFIRM) return their safe defaults instead of blocking forever on a console read.
-    $run = $null | & $Java -cp "$outDir;$lib\*" $cls 2>&1 | Out-String
+    $separator = [IO.Path]::PathSeparator
+    $run = $null | & $Java -cp "$outDir$separator$lib" $cls 2>&1 | Out-String
     "`n===== RUN ($cls) =====`n$run" | Add-Content $log
     if ($LASTEXITCODE -eq 0) {
         $results += [pscustomobject]@{ File=$f.Name; Stage="RUN"; Status="PASS"; Detail=$cls }

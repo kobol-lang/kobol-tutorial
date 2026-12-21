@@ -9,7 +9,11 @@ $ErrorActionPreference = 'Continue'
 $root = $PSScriptRoot
 $workspace = Split-Path -Parent (Split-Path -Parent $root)
 $compact = Join-Path $workspace 'kobol-compact'
-$jar = Join-Path $compact "targets\j$Target\facade\build\libs\kobolc-$Target.jar"
+$jar = if ($env:KOBOL_COMPACT_JAR) {
+    $env:KOBOL_COMPACT_JAR
+} else {
+    Join-Path $compact "targets\j$Target\facade\build\libs\kobolc-$Target.jar"
+}
 $source = Join-Path $root 'examples'
 $output = Join-Path $root "out\examples-$Target"
 $data = Join-Path $workspace 'kobol-tutorial\java-21\examples\data'
