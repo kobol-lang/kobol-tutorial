@@ -14,12 +14,12 @@ cd ..\..\..\kobol-flow
 .\gradlew.bat publishToMavenLocal
 cd ..\kobol-tutorial\java-8-17\flow
 New-Item -ItemType Directory -Force lib
-Copy-Item $HOME\.m2\repository\org\kobol-lang\flow\kobol-flow-core\0.1.6-SNAPSHOT\kobol-flow-core-0.1.6-SNAPSHOT.jar lib\
-Copy-Item $HOME\.m2\repository\org\kobol-lang\flow\kobol-flow-sm\0.1.6-SNAPSHOT\kobol-flow-sm-0.1.6-SNAPSHOT.jar lib\
+Copy-Item $HOME\.m2\repository\org\kobol-lang\flow\kobol-flow-core\0.1.6\kobol-flow-core-0.1.6.jar lib\
+Copy-Item $HOME\.m2\repository\org\kobol-lang\flow\kobol-flow-sm\0.1.6\kobol-flow-sm-0.1.6.jar lib\
 ```
 
 Use the latest compatible `kobol-flow` release for production. This workspace example uses
-`0.1.6-SNAPSHOT`.
+`0.1.6`.
 
 ## Run
 

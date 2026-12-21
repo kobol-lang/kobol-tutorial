@@ -15,7 +15,7 @@ fat-jar     = true
 # Cached in ~/.kobol/cache/ after first download.
 [dependencies]
 "com.h2database:h2" = "2.2.224"
-"org.kobol-lang.data:kobol-data-messaging" = "0.1.6-SNAPSHOT"
+"org.kobol-lang.data:kobol-data-messaging" = "0.1.6"
 
 [server]
 port = 8080
