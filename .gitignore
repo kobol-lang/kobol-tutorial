@@ -2,6 +2,7 @@
 **/build/
 **/out/
 **/probes/out/
+**/.gradle/
 
 # Resolved or generated project dependencies
 **/lib/
@@ -12,6 +13,7 @@
 *.class
 *.jar
 *.log
+**/TEST-*.xml
 *.err.log
 *.pem
 *.key
@@ -51,8 +53,3 @@ NO-COMMIT.md
 NO-COMMIT*
 **/*_PLAN.md
 **/*PLAN.md
-
-# Local end-to-end capability validation. Ignore until public Maven artifacts exist.
-java-8-17/projects/
-java-21/projects/
-projects-common/

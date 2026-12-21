@@ -1,0 +1,10 @@
+MODULE demo.banking.flow.durable
+
+DEFINE DURABLE WORKFLOW "PaymentSettlement" VERSION "1":
+  INPUT:
+    payment-id : TEXT
+    event-name : TEXT
+  INITIAL STEP "Pending"
+  STEP "Pending":
+    WAIT FOR EVENT event-name
+END-WORKFLOW

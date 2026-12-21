@@ -1,0 +1,40 @@
+PROGRAM AccountDomain
+  VERSION "0.1.6"
+
+MODULE demo.banking.domain:
+  EXPORT PROCEDURE KeepPayment
+  EXPORT PROCEDURE CreditBalance
+  EXPORT PROCEDURE DebitBalance
+END-MODULE
+
+RECORD Account:
+  id      : TEXT
+  owner   : TEXT
+  balance : MONEY(18, 2)
+END-RECORD
+
+RECORD Payment:
+  id         : TEXT
+  account-id : TEXT
+  amount     : MONEY(18, 2)
+END-RECORD
+
+EXPORT PROCEDURE KeepPayment USING payment : Payment RETURNING Payment:
+  RETURN payment
+END-PROCEDURE
+
+EXPORT PROCEDURE CreditBalance USING balance : MONEY(18, 2), amount : MONEY(18, 2) RETURNING MONEY(18, 2):
+  VALIDATE amount:
+    MUST BE > 0
+  RETURN balance + amount
+END-PROCEDURE
+
+EXPORT PROCEDURE DebitBalance USING balance : MONEY(18, 2), amount : MONEY(18, 2) RETURNING MONEY(18, 2):
+  VALIDATE amount:
+    MUST BE > 0
+  LET remaining : MONEY(18, 2) = balance - amount
+  IF remaining < 0:
+    RAISE APPLICATION-ERROR "Debit exceeds available balance"
+  END-IF
+  RETURN remaining
+END-PROCEDURE

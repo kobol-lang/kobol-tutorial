@@ -1,0 +1,9 @@
+MODULE demo.banking.consumer
+
+IMPORT org.kobol_lang.messaging.MessageConsumer
+
+EXPORT PROCEDURE Register USING consumer : MessageConsumer:
+  CONSUME USING consumer AS message:
+    DISPLAY "banking payment received"
+  END-CONSUME
+END-PROCEDURE

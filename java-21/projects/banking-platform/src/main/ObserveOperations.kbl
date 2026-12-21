@@ -1,0 +1,18 @@
+MODULE demo.banking.observe.operations
+
+IMPORT org.kobol_lang.observe.AuditEvent
+IMPORT org.kobol_lang.observe.AuditSink
+IMPORT org.kobol_lang.observe.HealthRegistry
+IMPORT org.kobol_lang.observe.HealthReport
+
+EXPORT PROCEDURE RecordPaymentAudit USING
+  sink : AuditSink,
+  event : AuditEvent:
+  CALL sink.record USING event
+END-PROCEDURE
+
+EXPORT PROCEDURE ReadPaymentHealth USING
+  registry : HealthRegistry,
+  report : HealthReport:
+  CALL registry.report GIVING report
+END-PROCEDURE

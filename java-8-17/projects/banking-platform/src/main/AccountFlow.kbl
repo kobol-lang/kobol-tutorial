@@ -1,0 +1,16 @@
+MODULE demo.banking.flow
+
+IMPORT org.kobol_lang.flow.FlowRuntime
+
+DEFINE FLOW "Payment":
+  INITIAL STATE "Received"
+  STATE "Approved"
+  FINAL STATE "Posted"
+  ON "Approve" FROM "Received" TO "Approved"
+  ON "Post" FROM "Approved" TO "Posted"
+END-FLOW
+
+EXPORT PROCEDURE StartPayment USING runtime : FlowRuntime GIVING started : BOOLEAN:
+  START FLOW "Payment" USING runtime GIVING runtime
+  SEND EVENT "Approve" TO runtime GIVING started
+END-PROCEDURE

@@ -1,0 +1,23 @@
+[project]
+name = "banking-platform-21"
+version = "0.1.6"
+description = "Local Java 21 banking capability validation"
+main = "banking-platform-21"
+
+[build]
+source-dir = "src/main"
+test-dir = "src/test"
+output-dir = "build"
+java-target = "21"
+fat-jar = true
+
+[dependencies]
+"org.kobol-lang.flow:kobol-flow-core" = "0.1.6"
+"org.kobol-lang.flow:kobol-flow-sm" = "0.1.6"
+"org.kobol-lang.data:kobol-data-core" = "0.1.6"
+"org.kobol-lang.data:kobol-data-messaging" = "0.1.6"
+"org.kobol-lang.data:kobol-data-jdbc" = "0.1.6"
+"org.kobol-lang.observe:kobol-observe-core" = "0.1.6"
+"org.kobol-lang.rules:kobol-rules-core" = "0.1.6"
+"org.kobol-lang.api:kobol-api-security" = "0.1.6"
+"org.kobol-lang.resilience:kobol-resilience-core" = "0.1.6"

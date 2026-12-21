@@ -56,3 +56,42 @@ jobs:
           } else {
             ./java-8-17/run-all.ps1 -Target '${{ matrix.target }}' -Java $java
           }
+
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ["8", "17", "21"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            17
+            21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.5.1"
+
+      - name: Run Testcontainers validation
+        shell: pwsh
+        run: |
+          if ('${{ matrix.target }}' -eq '21') {
+            Push-Location java-21/projects/banking-platform/validation
+            try {
+              gradle test --refresh-dependencies --rerun-tasks --console=plain --no-daemon
+            } finally {
+              Pop-Location
+            }
+          } else {
+            Push-Location java-8-17/projects/banking-platform/validation
+            try {
+              gradle test --refresh-dependencies --rerun-tasks --console=plain --no-daemon -PtestJavaVersion=${{ matrix.target }}
+            } finally {
+              Pop-Location
+            }
+          }

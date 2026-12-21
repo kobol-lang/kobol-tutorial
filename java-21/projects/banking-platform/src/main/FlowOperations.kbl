@@ -1,0 +1,32 @@
+MODULE demo.banking.flow.operations
+
+IMPORT org.kobol_lang.flow.JobRuntime
+IMPORT org.kobol_lang.flow.batch.BatchRuntime
+IMPORT org.kobol_lang.flow.batch.BatchJob
+IMPORT org.kobol_lang.flow.batch.BatchResult
+IMPORT org.kobol_lang.flow.WorkflowDefinition
+IMPORT org.kobol_lang.flow.WorkflowRuntime
+
+PROCEDURE ReconcileLedger:
+  DISPLAY "ledger reconciliation submitted"
+END-PROCEDURE
+
+EXPORT PROCEDURE ScheduleLedger USING jobs : JobRuntime:
+  START JOB "ReconcileLedger" USING jobs
+  SCHEDULE JOB "ReconcileLedger" USING jobs EVERY "0 1 * * *"
+END-PROCEDURE
+
+EXPORT PROCEDURE RunSettlementBatch USING
+  runtime : BatchRuntime,
+  job : BatchJob,
+  input : MAP OF TEXT TO TEXT,
+  result : BatchResult:
+  CALL runtime.run USING job, input GIVING result
+END-PROCEDURE
+
+EXPORT PROCEDURE StartDurablePayment USING
+  runtime : WorkflowRuntime,
+  definition : WorkflowDefinition,
+  execution-id : TEXT:
+  CALL runtime.start USING definition GIVING execution-id
+END-PROCEDURE

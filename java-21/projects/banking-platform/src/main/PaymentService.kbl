@@ -1,0 +1,57 @@
+MODULE demo.banking.payments
+
+IMPORT org.kobol_lang.data.TransactionRuntime
+IMPORT org.kobol_lang.messaging.MessageEnvelope
+IMPORT org.kobol_lang.messaging.MessagePublisher
+IMPORT org.kobol_lang.observe.Tracer
+IMPORT org.kobol_lang.observe.Meter
+IMPORT org.kobol_lang.rules.Facts
+IMPORT org.kobol_lang.rules.RuleResult
+IMPORT org.kobol_lang.rules.RuleRuntime
+IMPORT org.kobol_lang.resilience.Resilience
+IMPORT org.kobol_lang.api.security.TokenValidator
+IMPORT org.kobol_lang.api.security.SecurityPrincipal
+IMPORT org.kobol_lang.api.openapi.OpenApiMetadata
+IMPORT org.kobol_lang.api.openapi.EndpointCatalog
+IMPORT org.kobol_lang.api.openapi.OpenApiGenerator
+
+EXPORT PROCEDURE Process USING
+  transactions : TransactionRuntime,
+  publisher : MessagePublisher,
+  envelope : MessageEnvelope,
+  tracer : Tracer,
+  meter : Meter,
+  rules : RuleRuntime,
+  facts : Facts,
+  decision : RuleResult,
+  resilience : Resilience,
+  token-validator : TokenValidator,
+  access-token : TEXT,
+  principal : SecurityPrincipal,
+  api-metadata : OpenApiMetadata,
+  endpoint-catalog : EndpointCatalog,
+  openapi-generator : OpenApiGenerator,
+  api-document : TEXT:
+  AUTHENTICATE TOKEN access-token USING token-validator GIVING principal
+  GENERATE OPENAPI FROM api-metadata
+    WITH endpoint-catalog
+    USING openapi-generator
+    GIVING api-document
+
+  WITH TIMEOUT "banking.payment.authorize" USING resilience:
+    WITH OPERATION "banking.payment.accept" USING tracer:
+      EVALUATE POLICY "payment-limit" VERSION "1"
+        WITH facts
+        USING rules
+        GIVING decision
+      RECORD METRIC "banking.payments.accepted" ADD 1
+        USING meter DESCRIPTION "Payments accepted"
+    END-OPERATION
+  END-TIMEOUT
+
+  WITH RETRY "banking.payment.publish" USING resilience:
+    TRANSACTION USING transactions AS unit:
+      PUBLISH envelope USING publisher
+    END-TRANSACTION
+  END-RETRY
+END-PROCEDURE

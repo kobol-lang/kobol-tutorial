@@ -1,0 +1,24 @@
+PROGRAM banking-domain-tests
+  VERSION "0.1.6"
+
+IMPORT demo.banking.domain AS Domain
+
+TEST "credits an account balance":
+  LET balance : MONEY(18, 2) = 0.00
+  COMPUTE balance = Domain.CreditBalance(125.50, 24.50)
+  ASSERT balance = 150.00
+END-TEST
+
+TEST "debits an account balance":
+  LET balance : MONEY(18, 2) = 0.00
+  COMPUTE balance = Domain.DebitBalance(125.50, 25.50)
+  ASSERT balance = 100.00
+END-TEST
+
+TEST "rejects an overdraft":
+  ASSERT RAISES ApplicationError: PERFORM Domain.DebitBalance USING 10.00, 10.01
+END-TEST
+
+TEST "rejects a negative credit":
+  ASSERT RAISES KobolValidationError: PERFORM Domain.CreditBalance USING 10.00, -0.01
+END-TEST
